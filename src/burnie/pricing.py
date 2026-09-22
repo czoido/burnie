@@ -1,17 +1,18 @@
 # Prices per MTok sourced from https://claude.com/pricing (API pricing table).
 # Cache write has two tiers depending on TTL: 5-minute cache = 1.25x input, 1-hour cache = 2x input.
 # Cache read (hit) = 0.1x input, same for either TTL, except Fable 5.1 and Mythos 5.1 which use 0.025x.
-# Last updated: 2026-09-17
+# Last updated: 2026-09-22
 from datetime import datetime
 
-PRICING_UPDATED = '2026-09-17'
+PRICING_UPDATED = '2026-09-22'
 
 PRICING = [
     {'prefix': 'claude-fable-5-1',  'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 0.25}},
     {'prefix': 'claude-mythos-5-1', 'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 0.25}},
     {'prefix': 'claude-fable-5',    'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 1.00}},
     {'prefix': 'claude-mythos-5',   'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 1.00}},
-    {'prefix': 'claude-opus-5',     'p': {'input': 5.00,  'output': 25.00, 'cacheWrite5m': 6.25,  'cacheWrite1h': 10.00, 'cacheRead': 0.50}},
+    {'prefix': 'claude-opus-5-5',   'p': {'input': 4.00,  'output': 20.00, 'cacheWrite5m': 5.00,  'cacheWrite1h': 8.00,  'cacheRead': 0.20}},
+    {'prefix': 'claude-opus-5',     'p': {'input': 5.00,  'output': 25.00, 'cacheWrite5m': 6.25,  'cacheWrite1h': 10.00, 'cacheRead': 0.50}},  # previous-gen, still priced same as before
     # Opus 4.5-4.8 IDs (e.g. claude-opus-4-8) are priced like Opus 5, but bare Opus 4
     # (claude-opus-4-20250514) and Opus 4.1 (claude-opus-4-1-...) are priced like Opus 3 instead,
     # so they need their own entries ahead of the shorter 'claude-opus-4' catch-all below.
