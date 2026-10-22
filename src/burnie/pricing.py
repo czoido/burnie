@@ -1,16 +1,18 @@
 # Prices per MTok sourced from https://claude.com/pricing (API pricing table).
 # Cache write has two tiers depending on TTL: 5-minute cache = 1.25x input, 1-hour cache = 2x input.
-# Cache read (hit) = 0.1x input, same for either TTL, except Fable 5.1 and Mythos 5.1 which use 0.025x.
-# Last updated: 2026-09-22
+# Cache read (hit) = 0.1x input, same for either TTL, except Fable 5.1 and Mythos 5.1 which use 0.025x,
+# and Opus 5.5 and Sonnet 5.5 which use 0.05x.
+# The pricing page only lists 5-minute cache write prices, so the 1-hour tier stays derived at 2x input.
+# Last updated: 2026-10-22
 from datetime import datetime
 
-PRICING_UPDATED = '2026-09-22'
+PRICING_UPDATED = '2026-10-22'
 
 PRICING = [
     {'prefix': 'claude-fable-5-1',  'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 0.25}},
-    {'prefix': 'claude-mythos-5-1', 'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 0.25}},
+    {'prefix': 'claude-mythos-5-1', 'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 0.25}},  # discontinued?
     {'prefix': 'claude-fable-5',    'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 1.00}},
-    {'prefix': 'claude-mythos-5',   'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 1.00}},
+    {'prefix': 'claude-mythos-5',   'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 1.00}},  # discontinued?
     {'prefix': 'claude-opus-5-5',   'p': {'input': 4.00,  'output': 20.00, 'cacheWrite5m': 5.00,  'cacheWrite1h': 8.00,  'cacheRead': 0.20}},
     {'prefix': 'claude-opus-5',     'p': {'input': 5.00,  'output': 25.00, 'cacheWrite5m': 6.25,  'cacheWrite1h': 10.00, 'cacheRead': 0.50}},  # previous-gen, still priced same as before
     # Opus 4.5-4.8 IDs (e.g. claude-opus-4-8) are priced like Opus 5, but bare Opus 4
@@ -23,12 +25,17 @@ PRICING = [
     {'prefix': 'claude-opus-4-1',   'p': {'input': 15.00, 'output': 75.00, 'cacheWrite5m': 18.75, 'cacheWrite1h': 30.00, 'cacheRead': 1.50}},  # deprecated
     {'prefix': 'claude-opus-4',     'p': {'input': 15.00, 'output': 75.00, 'cacheWrite5m': 18.75, 'cacheWrite1h': 30.00, 'cacheRead': 1.50}},  # retired except Google Cloud
     {'prefix': 'claude-opus-3',     'p': {'input': 15.00, 'output': 75.00, 'cacheWrite5m': 18.75, 'cacheWrite1h': 30.00, 'cacheRead': 1.50}},  # discontinued?
-    {'prefix': 'claude-sonnet-5',   'p': {'input': 2.00,  'output': 10.00, 'cacheWrite5m': 2.50,  'cacheWrite1h': 4.00,  'cacheRead': 0.20}},
+    {'prefix': 'claude-sonnet-5-5', 'p': {'input': 2.00,  'output': 10.00, 'cacheWrite5m': 2.50,  'cacheWrite1h': 4.00,  'cacheRead': 0.10}},
+    {'prefix': 'claude-sonnet-5',   'p': {'input': 2.00,  'output': 10.00, 'cacheWrite5m': 2.50,  'cacheWrite1h': 4.00,  'cacheRead': 0.20}},  # previous-gen, still priced same as before
     {'prefix': 'claude-sonnet-4',   'p': {'input': 3.00,  'output': 15.00, 'cacheWrite5m': 3.75,  'cacheWrite1h': 6.00,  'cacheRead': 0.30}},
     {'prefix': 'claude-sonnet-3-7', 'p': {'input': 3.00,  'output': 15.00, 'cacheWrite5m': 3.75, 'cacheWrite1h': 6.00, 'cacheRead': 0.30}},  # discontinued?
     {'prefix': 'claude-sonnet-3-5', 'p': {'input': 3.00,  'output': 15.00, 'cacheWrite5m': 3.75, 'cacheWrite1h': 6.00, 'cacheRead': 0.30}},  # discontinued?
+    # Haiku 5.5 has two tiers keyed on prompt size. This entry holds the <=100K prompt tokens rate.
+    # Prompts over 100K cost input 0.50, output 2.50, cacheWrite5m 0.625, cacheWrite1h 1.00, cacheRead 0.05,
+    # which the engine doesn't model yet (it prices by model and date only), so those calls are undercounted.
+    {'prefix': 'claude-haiku-5-5',  'p': {'input': 0.10,  'output': 0.50,  'cacheWrite5m': 0.125, 'cacheWrite1h': 0.20,  'cacheRead': 0.01}},
     {'prefix': 'claude-haiku-4',    'p': {'input': 1.00,  'output': 5.00,  'cacheWrite5m': 1.25,  'cacheWrite1h': 2.00,  'cacheRead': 0.10}},
-    {'prefix': 'claude-haiku-3-5',  'p': {'input': 0.80,  'output': 4.00,  'cacheWrite5m': 1.00,  'cacheWrite1h': 1.60,  'cacheRead': 0.08}},
+    {'prefix': 'claude-haiku-3-5',  'p': {'input': 0.80,  'output': 4.00,  'cacheWrite5m': 1.00,  'cacheWrite1h': 1.60,  'cacheRead': 0.08}},  # discontinued?
     {'prefix': 'claude-haiku-3',    'p': {'input': 0.25,  'output': 1.25,  'cacheWrite5m': 0.30,  'cacheWrite1h': 0.50,  'cacheRead': 0.03}},  # discontinued?
 ]
 DEFAULT_PRICING = {'input': 3.00, 'output': 15.00, 'cacheWrite5m': 3.75, 'cacheWrite1h': 6.00, 'cacheRead': 0.30}
