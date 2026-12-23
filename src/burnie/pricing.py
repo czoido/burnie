@@ -1,18 +1,20 @@
 # Prices per MTok sourced from https://claude.com/pricing (API pricing table).
 # Cache write has two tiers depending on TTL: 5-minute cache = 1.25x input, 1-hour cache = 2x input.
-# Cache read (hit) = 0.1x input, same for either TTL, except Fable 5.1 and Mythos 5.1 which use 0.025x,
-# and Opus 5.5 and Sonnet 5.5 which use 0.05x.
+# Cache read (hit) = 0.1x input, same for either TTL, except Fable 5.1, Fable 5.2 and Mythos 5.1 which use 0.025x,
+# and Opus 5.5, Opus 5.6, Sonnet 5.5 and Sonnet 5.6 which use 0.05x.
 # The pricing page only lists 5-minute cache write prices, so the 1-hour tier stays derived at 2x input.
-# Last updated: 2026-10-22
+# Last updated: 2026-12-23
 from datetime import datetime
 
-PRICING_UPDATED = '2026-10-22'
+PRICING_UPDATED = '2026-12-23'
 
 PRICING = [
+    {'prefix': 'claude-fable-5-2',  'p': {'input': 8.00,  'output': 40.00, 'cacheWrite5m': 10.00, 'cacheWrite1h': 16.00, 'cacheRead': 0.20}},
     {'prefix': 'claude-fable-5-1',  'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 0.25}},
     {'prefix': 'claude-mythos-5-1', 'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 0.25}},  # discontinued?
     {'prefix': 'claude-fable-5',    'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 1.00}},
     {'prefix': 'claude-mythos-5',   'p': {'input': 10.00, 'output': 50.00, 'cacheWrite5m': 12.50, 'cacheWrite1h': 20.00, 'cacheRead': 1.00}},  # discontinued?
+    {'prefix': 'claude-opus-5-6',   'p': {'input': 4.00,  'output': 20.00, 'cacheWrite5m': 5.00,  'cacheWrite1h': 8.00,  'cacheRead': 0.20}},
     {'prefix': 'claude-opus-5-5',   'p': {'input': 4.00,  'output': 20.00, 'cacheWrite5m': 5.00,  'cacheWrite1h': 8.00,  'cacheRead': 0.20}},
     {'prefix': 'claude-opus-5',     'p': {'input': 5.00,  'output': 25.00, 'cacheWrite5m': 6.25,  'cacheWrite1h': 10.00, 'cacheRead': 0.50}},  # previous-gen, still priced same as before
     # Opus 4.5-4.8 IDs (e.g. claude-opus-4-8) are priced like Opus 5, but bare Opus 4
@@ -25,6 +27,7 @@ PRICING = [
     {'prefix': 'claude-opus-4-1',   'p': {'input': 15.00, 'output': 75.00, 'cacheWrite5m': 18.75, 'cacheWrite1h': 30.00, 'cacheRead': 1.50}},  # deprecated
     {'prefix': 'claude-opus-4',     'p': {'input': 15.00, 'output': 75.00, 'cacheWrite5m': 18.75, 'cacheWrite1h': 30.00, 'cacheRead': 1.50}},  # retired except Google Cloud
     {'prefix': 'claude-opus-3',     'p': {'input': 15.00, 'output': 75.00, 'cacheWrite5m': 18.75, 'cacheWrite1h': 30.00, 'cacheRead': 1.50}},  # discontinued?
+    {'prefix': 'claude-sonnet-5-6', 'p': {'input': 2.00,  'output': 10.00, 'cacheWrite5m': 2.50,  'cacheWrite1h': 4.00,  'cacheRead': 0.10}},
     {'prefix': 'claude-sonnet-5-5', 'p': {'input': 2.00,  'output': 10.00, 'cacheWrite5m': 2.50,  'cacheWrite1h': 4.00,  'cacheRead': 0.10}},
     {'prefix': 'claude-sonnet-5',   'p': {'input': 2.00,  'output': 10.00, 'cacheWrite5m': 2.50,  'cacheWrite1h': 4.00,  'cacheRead': 0.20}},  # previous-gen, still priced same as before
     {'prefix': 'claude-sonnet-4',   'p': {'input': 3.00,  'output': 15.00, 'cacheWrite5m': 3.75,  'cacheWrite1h': 6.00,  'cacheRead': 0.30}},
